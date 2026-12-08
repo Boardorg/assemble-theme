@@ -116,7 +116,9 @@ function assemble_story( WP_Post $post ): array {
 		'id'      => (int) $post->ID,
 		'title'   => get_the_title( $post ),
 		'url'     => (string) get_permalink( $post ),
-		'excerpt' => (string) get_the_excerpt( $post ),
+		// Field Reports show no summary line (the auto-built one is retired, Cale and
+		// Kristen, 2026-12-07). Playbooks keep their written dek.
+		'excerpt' => 'playbook' === $post->post_type ? (string) get_the_excerpt( $post ) : '',
 		'date'    => (string) get_the_date( '', $post ),
 		'area'    => assemble_area( class_exists( 'AC_Communities' ) ? AC_Communities::practice_area_for_post( $post->ID ) : '' ),
 		'topic'   => $topics[0] ?? null,
