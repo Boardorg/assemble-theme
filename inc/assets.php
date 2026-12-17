@@ -71,7 +71,7 @@ add_action(
 			);
 		}
 
-		// The Summits page (page-summits.php): the selector shares the explorer's pills and script.
+		// The Summits page (page-summits.php): the selector shares the explorer's sheet and script.
 		if ( is_page( 'summits' ) ) {
 			foreach ( array( 'page-hero', 'content-explorer', 'summits-hero', 'summits-selector', 'summits-practice-detail', 'summits-matrix' ) as $assemble_module ) {
 				assemble_enqueue_module_style( $assemble_module );
@@ -223,7 +223,7 @@ add_action(
 			}
 		}
 
-		// The Communities index: its filter shares the explorer's pills, panel cards and script.
+		// The Communities index: its filter shares the explorer's sheet, cards and script.
 		if ( assemble_is_community_index() ) {
 			foreach ( array( 'page-hero', 'content-explorer', 'community-page' ) as $assemble_module ) {
 				assemble_enqueue_module_style( $assemble_module );

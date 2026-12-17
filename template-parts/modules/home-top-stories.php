@@ -4,7 +4,7 @@
  *
  * One lead story and two supporting stories, from the feed: featured reports
  * in their Contentful rank, then the newest. The section heading outranks the
- * story titles; "See more top stories" sits on the heading row. Supporting
+ * story titles; each story's topic and date sit under its title; "See more top stories" sits on the heading row. Supporting
  * stories are photo-on-top cards; two of them match the lead's height.
  */
 
@@ -33,10 +33,13 @@ $assemble_lead    = array_shift( $assemble_stories );
 						echo $assemble_img ? $assemble_img : '<span class="img-x"></span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped in assemble_cf_image().
 						?>
 					</a>
-					<?php if ( $assemble_lead['topic'] ) : ?>
-						<?php echo assemble_topic_tag( $assemble_lead['topic'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in assemble_topic_tag(). ?>
-					<?php endif; ?>
 					<h2 class="featured-headline type-feature-title"><a href="<?php echo esc_url( $assemble_lead['url'] ); ?>"><?php echo esc_html( $assemble_lead['title'] ); ?></a></h2>
+					<div class="story-foot">
+						<?php if ( $assemble_lead['topic'] ) : ?>
+							<?php echo assemble_topic_tag( $assemble_lead['topic'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in assemble_topic_tag(). ?>
+						<?php endif; ?>
+						<p class="meta"><?php echo esc_html( $assemble_lead['date'] ); ?></p>
+					</div>
 					<?php if ( $assemble_lead['excerpt'] ) : ?>
 						<p class="featured-excerpt"><?php echo esc_html( $assemble_lead['excerpt'] ); ?></p>
 					<?php endif; ?>
@@ -51,10 +54,13 @@ $assemble_lead    = array_shift( $assemble_stories );
 								echo $assemble_img ? $assemble_img : '<span class="img-x"></span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped in assemble_cf_image().
 								?>
 							</a>
-							<?php if ( $assemble_story['topic'] ) : ?>
-								<?php echo assemble_topic_tag( $assemble_story['topic'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in assemble_topic_tag(). ?>
-							<?php endif; ?>
 							<h2 class="type-h4"><a href="<?php echo esc_url( $assemble_story['url'] ); ?>"><?php echo esc_html( $assemble_story['title'] ); ?></a></h2>
+							<div class="story-foot">
+								<?php if ( $assemble_story['topic'] ) : ?>
+									<?php echo assemble_topic_tag( $assemble_story['topic'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in assemble_topic_tag(). ?>
+								<?php endif; ?>
+								<p class="meta"><?php echo esc_html( $assemble_story['date'] ); ?></p>
+							</div>
 						</article>
 					<?php endforeach; ?>
 				</div>

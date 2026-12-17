@@ -169,7 +169,7 @@ $assemble_full = (string) ob_get_clean();
 
 		<?php if ( $assemble_council && '' !== trim( $assemble_full ) ) : ?>
 			<details class="report-expander">
-				<summary><?php esc_html_e( 'Expand the full Field Report', 'assemble' ); ?></summary>
+				<summary class="btn-outline"><?php esc_html_e( 'Expand the full Field Report', 'assemble' ); ?></summary>
 				<div class="report-expander-body">
 					<?php echo $assemble_full; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
 				</div>

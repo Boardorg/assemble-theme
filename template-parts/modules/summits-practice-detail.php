@@ -1,7 +1,7 @@
 <?php
 /**
- * Module: summits-practice-detail (wireframe 2): one selector panel. The
- * Community's intro, its Featured Summits as event cards, and the free-account
+ * Module: summits-practice-detail (wireframe 2): one selector panel. A
+ * Community's Featured Summits as event cards (its intro is in the opener), and the free-account
  * call to action for visitors who aren't signed in. Coloured by its practice
  * area. Every summit link goes to EP through assemble_summit_url().
  *
@@ -20,22 +20,6 @@ $assemble_area      = (string) ( $args['area'] ?? 'neutral' );
 $assemble_heading   = $assemble_community ? $assemble_community['label'] : (string) ( $args['area_label'] ?? '' );
 ?>
 <section class="tab-panel summits-practice-detail" id="<?php echo esc_attr( (string) $args['id'] ); ?>" data-area="<?php echo esc_attr( $assemble_area ); ?>" aria-label="<?php echo esc_attr( $assemble_heading ); ?>"<?php echo empty( $args['open'] ) ? ' hidden' : ''; ?>>
-	<div class="ld-topic-intro-row is-single">
-		<div class="ld-topic-intro">
-			<h2 class="type-practice-masthead"><?php echo esc_html( $assemble_heading ); ?></h2>
-			<?php if ( $assemble_community && $assemble_community['description'] ) : ?>
-				<p><?php echo esc_html( $assemble_community['description'] ); ?></p>
-			<?php elseif ( ! $assemble_community ) : ?>
-				<p>
-					<?php
-					/* translators: 1: practice area, 2: "Communities". */
-					printf( esc_html__( '%1$s %2$s are on their way. Create a free account to hear when they launch.', 'assemble' ), esc_html( $assemble_heading ), esc_html( assemble_label( 'communities' ) ) );
-					?>
-				</p>
-			<?php endif; ?>
-		</div>
-	</div>
-
 	<div class="module-head"><h3><?php esc_html_e( 'Featured Summits', 'assemble' ); ?></h3></div>
 
 	<?php if ( $assemble_summits ) : ?>

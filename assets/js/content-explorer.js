@@ -1,7 +1,8 @@
 /**
- * Module: content-explorer. Practice-area pills show that area's Community row
- * and open its first panel; Community pills open their panel. The server
- * renders the opening state, so without this script the page still reads.
+ * Module: content-explorer. A practice area shows its list of Communities and
+ * opens the first; a Community opens its intro and panel, and the sheet takes
+ * that practice's colour. The server renders the opening state, so without
+ * this script the page still reads.
  */
 ( function () {
 	'use strict';
@@ -9,8 +10,10 @@
 	document.querySelectorAll( '[data-content-explorer]' ).forEach( function ( root ) {
 		var areaButtons = root.querySelectorAll( '[data-explorer-area]' );
 		var groups = root.querySelectorAll( '[data-explorer-group]' );
-		var communityButtons = root.querySelectorAll( '.topic-row-secondary [data-explorer-target]' );
+		var communityButtons = root.querySelectorAll( '[data-explorer-group] [data-explorer-target]' );
 		var panels = root.querySelectorAll( '.tab-panel' );
+		var intros = root.querySelectorAll( '[data-explorer-intro]' );
+		var sheet = root.querySelector( '[data-explorer-sheet]' );
 
 		function press( buttons, active ) {
 			buttons.forEach( function ( button ) {
@@ -21,8 +24,15 @@
 		function openPanel( id ) {
 			panels.forEach( function ( panel ) {
 				panel.hidden = panel.id !== id;
+				if ( ! panel.hidden && sheet ) {
+					sheet.setAttribute( 'data-area', panel.getAttribute( 'data-area' ) );
+					sheet.classList.add( 'is-switched' );
+				}
 			} );
-			press( communityButtons, root.querySelector( '.topic-row-secondary [data-explorer-target="' + id + '"]' ) );
+			intros.forEach( function ( intro ) {
+				intro.hidden = intro.getAttribute( 'data-explorer-intro' ) !== id;
+			} );
+			press( communityButtons, root.querySelector( '[data-explorer-group] [data-explorer-target="' + id + '"]' ) );
 		}
 
 		areaButtons.forEach( function ( button ) {
@@ -33,6 +43,8 @@
 					group.hidden = group.getAttribute( 'data-explorer-group' ) !== area;
 				} );
 				openPanel( button.getAttribute( 'data-explorer-target' ) );
+				// On phones the practice names swipe: bring a half-hidden one into view.
+				button.scrollIntoView( { block: 'nearest', inline: 'center' } );
 			} );
 		} );
 

@@ -56,17 +56,16 @@ a.tag:hover{background:var(--line);text-decoration:none}
 a.tag-area:hover,a.tag-topic:hover{background:color-mix(in srgb,var(--accent-soft) 70%,#fff)}
 .tag-access{color:var(--ink-700)}
 .tag .icon{width:14px;height:14px}
+/* Under a story headline: topic label, then date, on one line. */
+.story-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.story-foot .tag,.story-foot .meta{margin:0}
 .chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--ink-300);border-radius:var(--r-pill);background:var(--surface);color:var(--ink-700);font:500 .875rem/1.4 var(--font-body)}
 .chip:hover{background:var(--surface-sunken)}
 .chip[aria-pressed="true"]{background:var(--ink-900);border-color:var(--ink-900);color:var(--surface)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border:1px solid var(--ink-900);border-radius:var(--r-pill);background:var(--ink-900);color:var(--surface);font:500 .875rem/1.4 var(--font-body);letter-spacing:.02em;text-align:center;text-transform:none;text-decoration:none;transition:background var(--motion)}
-.btn:hover{background:var(--ink-700);border-color:var(--ink-700);text-decoration:none}
-.btn-secondary{background:transparent;color:var(--ink-900);border-color:var(--ink-300)}
-.btn-secondary:hover{background:var(--surface-sunken);color:var(--ink-900);border-color:var(--ink-700)}
-.btn:disabled{background:var(--surface-sunken);border-color:var(--line);color:var(--ink-700);cursor:not-allowed}
 /* Standalone links (Draft 0.4): one underline plus a CSS-drawn arrow. Links inside body text stay plain. */
 .link-arrow{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;border-bottom:0}
-.link-arrow::after{content:"→";display:inline-block;margin-left:.35em;text-decoration:none}
+.link-arrow::after{content:"→";display:inline-block;margin-left:.35em;text-decoration:none;transition:transform var(--motion)}
+.link-arrow:hover::after{transform:translateX(4px)}
 /* Breadcrumbs (Draft 0.4): section › practice area › community. */
 .breadcrumbs{margin:0 0 var(--s-5);font:400 .875rem/1.5 var(--font-body);color:var(--ink-700)}
 .breadcrumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:0;padding:0;list-style:none}
@@ -123,16 +122,39 @@ a.tag-area:hover,a.tag-topic:hover{background:color-mix(in srgb,var(--accent-sof
 .media-caption{font:400 .875rem/1.55 var(--font-body);color:var(--ink-700);margin-top:8px}
 
 /* ------------------------------------------------------------------
- * Shared mockup buttons (assemble-public-v2.css, incl. "Content review edits ·
- * 2026-10-06": 14px, centred labels, no arrows). Module markup from the
- * guide uses .btn-solid / .btn-outline; .btn / .btn-secondary above are the
- * guide's system names. Both stay until the design settles on one pair.
+ * Buttons: the "plate" (Cale, 2026-12-17). An ink-outlined face on one flat
+ * block of practice colour, the way the brand illustrations are built. On
+ * hover the two pieces close up. .btn-solid / .btn-outline are the theme's
+ * names, .btn / .btn-secondary the guide's; editor buttons (wp-block-button)
+ * and HubSpot's submit button take the same rules here, so there is one
+ * definition. The colour is the nearest data-area's; none means neutral.
  */
-.btn-solid,.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border:1px solid var(--ink-900);border-radius:var(--r-pill);font:500 .875rem/1.4 var(--font-body);letter-spacing:.02em;text-align:center;text-transform:none;text-decoration:none;cursor:pointer;transition:background var(--motion)}
-.btn-solid{background:var(--ink-900);color:var(--surface)}
-.btn-solid:hover{background:var(--ink-700);border-color:var(--ink-700);text-decoration:none}
-.btn-outline{background:transparent;color:var(--ink-900)}
-.btn-outline:hover{background:var(--surface-sunken);text-decoration:none}
+.btn,.btn-solid,.btn-outline,.btn-secondary,.wp-block-button__link,.hubspot-form .hs-button{
+	--face:var(--ink-900);
+	--plate-fill:var(--plate) var(--plate) 0 calc(var(--ink-line) * -1) var(--accent-mid);
+	--plate-line:var(--plate) var(--plate) 0 0 var(--ink-900);
+	position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;
+	border:var(--ink-line) solid var(--ink-900);border-radius:var(--r-sm);background:var(--face);color:var(--surface);
+	box-shadow:var(--plate-fill),var(--plate-line);
+	font:500 .9375rem/1.4 var(--font-body);letter-spacing:0;text-align:center;text-transform:none;text-decoration:none;cursor:pointer;
+	transition:transform var(--motion),box-shadow var(--motion),background var(--motion);
+}
+/* Keeps the pointer on the button while the pieces close up. */
+.btn::before,.btn-solid::before,.btn-outline::before,.btn-secondary::before,.wp-block-button__link::before{content:"";position:absolute;inset:-5px}
+/* Secondary: paper face, colour plate with no outline. */
+.btn-outline,.btn-secondary,.is-style-outline>.wp-block-button__link{--face:var(--surface);--plate-line:0 0 0 0 transparent;--plate-fill:var(--plate) var(--plate) 0 0 var(--accent-mid);color:var(--ink-900)}
+.btn:hover,.btn-solid:hover,.btn-outline:hover,.btn-secondary:hover,.wp-block-button__link:hover{text-decoration:none}
+/* Only where there is a real pointer, so a tap on a phone does not leave the button pressed in. */
+@media (hover:hover){
+	.btn:hover,.btn-solid:hover,.btn-outline:hover,.btn-secondary:hover,.wp-block-button__link:hover,.hubspot-form .hs-button:hover{
+		--plate-fill:0 0 0 calc(var(--ink-line) * -1) var(--accent-mid);--plate-line:0 0 0 0 var(--ink-900);
+		transform:translate(3px,3px);
+	}
+	.btn-outline:hover,.btn-secondary:hover,.is-style-outline>.wp-block-button__link:hover{--face:var(--tint)}
+}
+.btn:focus-visible,.btn-solid:focus-visible,.btn-outline:focus-visible,.btn-secondary:focus-visible,.wp-block-button__link:focus-visible,.hubspot-form .hs-button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:7px}
+.btn:disabled,.btn-solid:disabled,.btn-outline:disabled,.btn-secondary:disabled{background:var(--surface-sunken);border-color:var(--ink-300);color:var(--ink-700);box-shadow:none;transform:none;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.btn,.btn-solid,.btn-outline,.btn-secondary,.wp-block-button__link,.hubspot-form .hs-button{transition:none}}
 /* Standalone link size in the mockups ("Content review edits · 2026-10-06"). */
 .link-arrow{font-size:.875rem;line-height:1.5}
 .meta,.story-meta,.date,.byline-note,.image-caption{font-family:var(--font-body);font-size:.875rem;line-height:1.55;color:var(--ink-700)}

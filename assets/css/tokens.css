@@ -57,7 +57,14 @@
 	/* Not in the guide's :root; used by the mockups' footer and grids. */
 	--footer-ink: #D8D4C7;
 	--gutter-sm: 24px;
+
+	/* Plate buttons and the explorer (Cale, 2026-12-17). */
+	--ink-line:1.5px;
+	--plate:5px;
 }
+
+/* A pale wash of the section's practice colour. Declared per area so it follows the accent. */
+:root,[data-area]{--tint:color-mix(in srgb,var(--accent-soft) 42%,#fff)}
 
 /* Practice-area ramps. Each one overrides only the accent slots. */
 [data-area="human-resources"] {

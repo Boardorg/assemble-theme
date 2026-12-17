@@ -3,7 +3,7 @@
  * a white card with a ruled head and three whole-card links on the page tint.
  */
 
-.learn-more-band{margin-top:18px;padding:32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md)}
+.learn-more-band{margin-top:40px;padding:32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md)}
 .learn-more-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .learn-more-head h2{margin:0;line-height:1.15}
 .learn-more-head p{max-width:48ch;margin:0;font-size:.875rem;line-height:1.6}

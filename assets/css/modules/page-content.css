@@ -42,12 +42,10 @@
 .page-content th{color:var(--ink-900);font-weight:500}
 .page-content iframe{max-width:100%}
 
-/* Buttons: pills, sentence case, centred, no arrow (.btn-solid / .btn-outline). */
-.wp-block-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
-.wp-block-button__link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border:1px solid var(--ink-900);border-radius:var(--r-pill);background:var(--ink-900);color:var(--surface)!important;font:500 .875rem/1.4 var(--font-body);letter-spacing:.02em;text-align:center;text-decoration:none;transition:background var(--motion)}
-.wp-block-button__link:hover{background:var(--ink-700);border-color:var(--ink-700);text-decoration:none}
-.is-style-outline>.wp-block-button__link{background:transparent;color:var(--ink-900)!important}
-.is-style-outline>.wp-block-button__link:hover{background:var(--surface-sunken);border-color:var(--ink-900)}
+/* Buttons: the plate, from base.css. Colours repeat here because core's own button styles load later. */
+.wp-block-buttons{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 24px}
+.wp-block-button__link{color:var(--surface)!important}
+.is-style-outline>.wp-block-button__link{color:var(--ink-900)!important}
 
 /* Columns (core's flex layout, stacking below 782px). "Lists in columns" sets short headed lists side by side. */
 .wp-block-columns{gap:32px;margin:0 0 32px}
@@ -80,8 +78,6 @@
 .hubspot-form .hs-error-msgs{margin:6px 0 0;padding:0;list-style:none;font-size:.875rem;color:var(--ink-900)}
 .hubspot-form .hs-error-msg::before{content:"! "}
 .hubspot-form .legal-consent-container,.hubspot-form .hs-richtext{font-size:.875rem;line-height:1.6;color:var(--ink-700)}
-.hubspot-form .hs-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border:1px solid var(--ink-900);border-radius:var(--r-pill);background:var(--ink-900);color:var(--surface);font:500 .875rem/1.4 var(--font-body);letter-spacing:.02em;cursor:pointer}
-.hubspot-form .hs-button:hover{background:var(--ink-700);border-color:var(--ink-700)}
 .hubspot-form .submitted-message{font-size:1.125rem;color:var(--ink-900)}
 .form-note{font-size:.875rem;line-height:1.6}
 

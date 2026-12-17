@@ -72,9 +72,8 @@
 /* Delegate and council notes; the council expander. */
 .report-note{margin:0 0 28px;padding:12px 16px;border-radius:var(--r-sm);background:var(--surface-sunken);font-size:.875rem;line-height:1.6;color:var(--ink-700)}
 .report-expander{margin:40px 0 0;border-top:1px solid var(--line)}
-.report-expander > summary{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;padding:10px 22px;border:1px solid var(--ink-900);border-radius:var(--r-pill);font:500 .875rem/1.4 var(--font-body);letter-spacing:.02em;color:var(--ink-900);cursor:pointer;list-style:none}
+.report-expander > summary{margin-top:28px;list-style:none}
 .report-expander > summary::-webkit-details-marker{display:none}
-.report-expander > summary:hover{background:var(--surface-sunken)}
 .report-expander[open] > summary{margin-bottom:12px}
 
 @media (max-width:640px){

@@ -2,8 +2,8 @@
 /**
  * Module: ld-insights-card (web-style-guide.html → Web modules → Peer intelligence).
  *
- * Up to three Insights from one Community (seven beside a Next Summit card): thumbnail, topic tag, headline and
- * date, then one "Explore all" link below the list. The mockup's attribution
+ * Up to three Insights from one Community (seven beside a Next Summit card): thumbnail, headline, then topic
+ * tag and date on one line, then one "Explore all" link below the list. The mockup's attribution
  * line (a member's name, title and company) has no data source yet, so the
  * report date stands in for it. 'more' (optional) tops the list up with stories
  * from sister Communities, under a "More from <practice area>" label.
@@ -30,11 +30,13 @@ $assemble_list = static function ( array $stories ): void {
 					?>
 				</a>
 				<div>
-					<?php if ( $assemble_story['topic'] ) : ?>
-						<?php echo assemble_topic_tag( $assemble_story['topic'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in assemble_topic_tag(). ?>
-					<?php endif; ?>
 					<h5><a href="<?php echo esc_url( $assemble_story['url'] ); ?>"><?php echo esc_html( $assemble_story['title'] ); ?></a></h5>
-					<p class="ld-person meta"><?php echo esc_html( $assemble_story['date'] ); ?></p>
+					<div class="story-foot">
+						<?php if ( $assemble_story['topic'] ) : ?>
+							<?php echo assemble_topic_tag( $assemble_story['topic'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in assemble_topic_tag(). ?>
+						<?php endif; ?>
+						<p class="ld-person meta"><?php echo esc_html( $assemble_story['date'] ); ?></p>
+					</div>
 				</div>
 			</li>
 		<?php endforeach; ?>
@@ -44,12 +46,7 @@ $assemble_list = static function ( array $stories ): void {
 ?>
 <div class="ld-card ld-insights-card">
 	<div class="ld-card-header">
-		<h4 class="ld-card-title">
-			<?php
-			/* translators: %s: Community label, e.g. "AEO". */
-			printf( esc_html__( 'Insights from %s leaders', 'assemble' ), esc_html( $assemble_label ) );
-			?>
-		</h4>
+		<h4 class="ld-card-title"><?php esc_html_e( 'Latest insights', 'assemble' ); ?></h4>
 	</div>
 
 	<?php if ( $assemble_stories ) : ?>

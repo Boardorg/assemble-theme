@@ -83,6 +83,9 @@ a.nav-panel__group:hover,a.nav-panel__group:focus-visible{background:var(--surfa
 .account-menu__panel a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
 .account-menu__panel li+li{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
 
+/* Plate buttons sit a touch smaller in the bar. */
+.header-account-action,.account-menu>summary{--plate:4px;padding:8px 16px;font-size:.875rem}
+
 /* Menu button: hidden on desktop. */
 .menu-toggle{display:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:-10px;padding:0;border:0;border-radius:var(--r-pill);background:none;color:var(--ink-900)}
 .menu-toggle:hover{background:var(--surface-sunken)}
@@ -102,7 +105,7 @@ a.nav-panel__group:hover,a.nav-panel__group:focus-visible{background:var(--surfa
 .site-drawer__utility{list-style:none;margin:var(--s-4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px}
 .site-drawer__utility a{display:flex;align-items:center;min-height:44px;color:var(--ink-700);font:500 .9375rem/1.4 var(--font-body);text-decoration:none}
 .site-drawer__utility a:hover,.site-drawer__utility a[aria-current="page"]{color:var(--ink-900);text-decoration:underline;text-underline-offset:4px}
-.site-drawer__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s-5)}
+.site-drawer__actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:var(--s-5)}
 
 /* Signed in, "My Page" and the Account menu are wider than the logged-out pair: keep them clear of the centred logo. */
 @media (max-width:1180px){
@@ -118,7 +121,7 @@ a.nav-panel__group:hover,a.nav-panel__group:focus-visible{background:var(--surfa
 	.header-row .right{gap:6px}
 	.header-account-action,.header-nav{display:none}
 	/* The free-account button stays in the bar on phones (David): the solid one only. */
-	.btn-solid.header-account-action.is-primary-cta{display:inline-flex;padding:9px 14px;font-size:.8125rem;white-space:nowrap}
+	.btn-solid.header-account-action.is-primary-cta{display:inline-flex;padding:8px 12px;font-size:.8125rem;white-space:nowrap}
 }
 
 /* Search lives in the drawer on phones, so the bar fits the menu, logo and free-account button. */

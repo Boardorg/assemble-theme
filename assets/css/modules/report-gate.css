@@ -8,7 +8,7 @@
 .report-gate{max-width:720px;padding:32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md)}
 .report-gate h2{margin:14px 0 10px;font:500 1.875rem/1.15 var(--font-display)}
 .report-gate p{max-width:58ch;margin:0 0 10px;color:var(--ink-700)}
-.report-gate .actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.report-gate .actions{display:flex;flex-wrap:wrap;gap:16px;margin:22px 0 0}
 .report-gate .actions + .meta{margin-top:14px}
 
 /* "Preview as" (admins) and the beta bypass banner, printed by the feed. */

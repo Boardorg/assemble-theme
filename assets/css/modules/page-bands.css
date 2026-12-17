@@ -29,7 +29,7 @@
 .page-band .eyebrow{color:var(--ink-700)}
 .page-band strong{color:var(--ink-900)}
 .page-band figure{margin:0}
-.page-band .wp-block-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.page-band .wp-block-buttons{display:flex;flex-wrap:wrap;gap:16px;margin:0}
 .page-band .wp-block-columns{display:grid;gap:var(--s-7);margin:0}
 .page-band .wp-block-columns+*{margin-top:var(--s-8)}
 .page-band .wp-block-column{min-width:0}
