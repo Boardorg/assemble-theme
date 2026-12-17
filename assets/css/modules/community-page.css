@@ -28,7 +28,7 @@
 /* Board logos show in black and white (Kristen, 2026-11-12). The library has
    only colour Board files, so the colour file is greyed here; swap in black
    files (boards/<code>-logo-black.png) if design makes them. */
-.community-logo,.community-panel-logo{filter:grayscale(1) contrast(1.15)}
+.community-logo{filter:grayscale(1) contrast(1.15)}
 .community-hero .eyebrow{color:var(--accent-ink)}
 .community-hero h1{max-width:20ch;margin-bottom:var(--s-5)}
 .community-hero .body-lead{margin-bottom:var(--s-6)}
@@ -193,7 +193,6 @@
 .community-points-heading{max-width:none;text-wrap:balance}
 .community-explorer .explorer-intro p+p{margin-top:var(--s-3)}
 .community-explorer .explorer-intro .eyebrow{margin:0 0 var(--s-2);color:var(--accent-ink)}
-.community-panel-logo{display:block;width:auto;height:64px;max-width:200px;margin-bottom:var(--s-5);object-fit:contain;object-position:left center}
 .community-panel-for{font-size:.9375rem;color:var(--ink-700)}
 .community-panel-count{display:flex;align-items:baseline;gap:8px;margin:0;font:500 .875rem/1.4 var(--font-label);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-700)}
 .community-panel-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:var(--s-4) 0 0;padding:0;list-style:none}
@@ -211,6 +210,5 @@
 
 @media (max-width:640px){
 	.community-index .community-band-hero{padding-top:var(--s-5)}
-	.community-panel-logo{height:52px}
 	.community-points h3{font-size:1.25rem}
 }

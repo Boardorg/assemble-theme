@@ -4,7 +4,7 @@
  *
  * One row (David's homepage review, Cale 2026-11-17; was logo row + nav row +
  * utility bar): logo left, primary nav in the middle, search and the account
- * actions right, with "Create free account" as the solid button. Insights opens
+ * actions right, with "Subscribe" as the solid button. Insights opens
  * a panel by practice area, as do Communities (each Community) and Summits
  * (to its Community's panel on /summits/); the utility (company) pages fold into an
  * "About" item. Panels open on hover and keyboard focus, CSS only.

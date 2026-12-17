@@ -5,7 +5,7 @@
  * the shared opener (explorer-opener) with a Community's own intro, then its
  * cards. content-explorer.js runs unchanged.
  *
- * Each intro: the Community's logo and name, its one-liner (its sales page's,
+ * Each intro: the Community's name (no logo: it repeated the name; Cale 2026-12-17), its one-liner (its sales page's,
  * else the first sentence of its Contentful boilerplate), who it's for and two
  * buttons. With a sales page the buttons are "Explore the AEO Board" and "Apply
  * to join"; without one, "Read AEO Insights" and "Talk to us about joining", so
@@ -86,9 +86,6 @@ foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
 
 		ob_start();
 		?>
-		<?php if ( ! empty( $assemble_community['logo']['url'] ) ) : ?>
-			<img class="community-panel-logo" src="<?php echo esc_url( $assemble_community['logo']['url'] ); ?>" alt="" loading="lazy" decoding="async">
-		<?php endif; ?>
 		<?php if ( 'council' === $assemble_community['kind'] ) : ?>
 			<p class="eyebrow"><?php esc_html_e( 'Council', 'assemble' ); ?></p>
 		<?php endif; ?>

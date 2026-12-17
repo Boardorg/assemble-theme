@@ -14,7 +14,7 @@ function assemble_label( string $key ): string {
 		'summits'          => __( 'Summits', 'assemble' ),
 		'working_sessions' => __( 'Working Sessions', 'assemble' ),
 		'sign_in'          => __( 'Sign in', 'assemble' ),
-		'create'           => __( 'Create free account', 'assemble' ),
+		'create'           => __( 'Subscribe', 'assemble' ), // Was "Create free account" (Cale, 2026-12-17). Still opens /register/.
 		'account'          => __( 'Account Settings', 'assemble' ), // Masthead, signed in (Cale, 2026-11-10).
 		'for_you'          => __( 'My Page', 'assemble' ), // The signed-in feed (wireframe 8), in the masthead (Cale, 2026-11-10).
 		'sign_out'         => __( 'Sign out', 'assemble' ),

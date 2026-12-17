@@ -11,7 +11,7 @@
  * instead of Sign in.
  *
  * Metered: the free-read meter's prompt for a Public report (Phase 7, no
- * wireframe): the opening paragraphs, then Create free account and Sign in.
+ * wireframe): the opening paragraphs, then Subscribe and Sign in.
  *
  * Playbooks (kind 'playbook') use the same gate with playbook wording; their
  * public view prints the first chapter itself, so it has no `setup` here.
