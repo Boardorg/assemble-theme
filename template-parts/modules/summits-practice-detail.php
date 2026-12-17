@@ -55,7 +55,7 @@ $assemble_heading   = $assemble_community ? $assemble_community['label'] : (stri
 	<?php if ( ! is_user_logged_in() ) : ?>
 		<div class="free-account-cta">
 			<div>
-				<h3><?php esc_html_e( 'Create a free account for peer intelligence updates.', 'assemble' ); ?></h3>
+				<h3><?php esc_html_e( 'Subscribe for peer intelligence updates.', 'assemble' ); ?></h3>
 				<p>
 					<?php
 					/* translators: %s: "Communities". */

@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 		<?php if ( ! is_user_logged_in() ) : ?>
 			<div class="free-account-cta">
 				<div class="free-account-cta-copy">
-					<h3><?php esc_html_e( 'Create a free account to get our latest peer intelligence delivered to you.', 'assemble' ); ?></h3>
+					<h3><?php esc_html_e( 'Subscribe to get our latest peer intelligence delivered to you.', 'assemble' ); ?></h3>
 					<p>
 						<?php
 						/* translators: %s: "Communities" (or its replacement label). */

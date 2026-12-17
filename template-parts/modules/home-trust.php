@@ -35,13 +35,13 @@ if ( ! $assemble_logos && ! $assemble_cta ) {
 				<?php endforeach; ?>
 			</ul>
 		<?php else : ?>
-			<h2 class="screen-reader-text" id="home-trust-title"><?php esc_html_e( 'Create a free account', 'assemble' ); ?></h2>
+			<h2 class="screen-reader-text" id="home-trust-title"><?php esc_html_e( 'Subscribe', 'assemble' ); ?></h2>
 		<?php endif; ?>
 
 		<?php if ( $assemble_cta ) : ?>
 			<div class="free-account-cta">
 				<div class="free-account-cta-copy">
-					<h3><?php esc_html_e( 'Create a free account to get our latest peer intelligence delivered to you.', 'assemble' ); ?></h3>
+					<h3><?php esc_html_e( 'Subscribe to get our latest peer intelligence delivered to you.', 'assemble' ); ?></h3>
 					<p>
 						<?php
 						/* translators: %s: "Communities" (or its replacement label). */

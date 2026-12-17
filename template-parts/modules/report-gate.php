@@ -51,8 +51,8 @@ $assemble_member = is_user_logged_in() ? assemble_url( (string) assemble_setting
 		<?php endif; ?>
 
 		<?php if ( $assemble_metered ) : ?>
-			<h2 id="report-gate-title"><?php esc_html_e( 'Keep reading with a free account', 'assemble' ); ?></h2>
-			<p><?php $assemble_book ? esc_html_e( 'You’ve read your free Insights for now. Create a free account to keep reading this playbook, or sign in.', 'assemble' ) : esc_html_e( 'You’ve read your free Field Reports for now. Create a free account to keep reading, or sign in.', 'assemble' ); ?></p>
+			<h2 id="report-gate-title"><?php esc_html_e( 'Subscribe free to keep reading', 'assemble' ); ?></h2>
+			<p><?php $assemble_book ? esc_html_e( 'You’ve read your free Insights for now. Subscribe to keep reading this playbook, or sign in.', 'assemble' ) : esc_html_e( 'You’ve read your free Field Reports for now. Subscribe to keep reading, or sign in.', 'assemble' ); ?></p>
 		<?php elseif ( $assemble_public ) : ?>
 			<h2 id="report-gate-title"><?php $assemble_book ? esc_html_e( 'Read the full playbook', 'assemble' ) : esc_html_e( 'Read the full Field Report', 'assemble' ); ?></h2>
 			<p>

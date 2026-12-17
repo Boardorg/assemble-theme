@@ -96,7 +96,7 @@ foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
 	if ( ! $assemble_area['communities'] ) {
 		$assemble_opener[ $assemble_key ]['intros'][ $assemble_panel_id( 'area-' . $assemble_key ) ] = '<h3 class="explorer-name">' . esc_html( $assemble_area['label'] ) . '</h3><p>'
 			/* translators: 1: practice area, 2: "Communities". */
-			. esc_html( sprintf( __( '%1$s %2$s are on their way. Create a free account to hear when they launch.', 'assemble' ), $assemble_area['label'], assemble_label( 'communities' ) ) )
+			. esc_html( sprintf( __( '%1$s %2$s are on their way. Subscribe to hear when they launch.', 'assemble' ), $assemble_area['label'], assemble_label( 'communities' ) ) )
 			. '</p><a class="link-arrow" href="' . esc_url( assemble_account_link( 'register' ) ) . '">' . esc_html( assemble_label( 'create' ) ) . '</a>';
 	}
 

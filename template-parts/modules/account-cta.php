@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 <section class="account-cta" aria-labelledby="account-cta-title">
 	<div>
 		<div class="eyebrow"><?php esc_html_e( 'Keep the peer intelligence coming', 'assemble' ); ?></div>
-		<h2 id="account-cta-title"><?php esc_html_e( 'Create a free account to get our latest peer intelligence delivered to you.', 'assemble' ); ?></h2>
+		<h2 id="account-cta-title"><?php esc_html_e( 'Subscribe to get our latest peer intelligence delivered to you.', 'assemble' ); ?></h2>
 		<p><?php esc_html_e( 'Follow the Communities that matter to you and get fresh insights, benchmarks, community conversations, and upcoming executive gatherings from across Assemble.', 'assemble' ); ?></p>
 	</div>
 	<div class="actions">

@@ -44,7 +44,7 @@ $assemble_short     = $assemble_community ? assemble_community_label( $assemble_
 						/* translators: %s: Community short name, e.g. AEO. */
 						printf( esc_html__( 'Follow %s to keep getting peer intelligence as this playbook evolves.', 'assemble' ), esc_html( $assemble_short ) );
 					} else {
-						esc_html_e( 'Create a free account to keep getting peer intelligence as this playbook evolves.', 'assemble' );
+						esc_html_e( 'Subscribe to keep getting peer intelligence as this playbook evolves.', 'assemble' );
 					}
 					?>
 				</p>

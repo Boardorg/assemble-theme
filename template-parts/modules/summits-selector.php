@@ -67,7 +67,7 @@ foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
 		$assemble_text      = $assemble_community
 			? (string) $assemble_community['description']
 			/* translators: 1: practice area, 2: "Communities". */
-			: sprintf( __( '%1$s %2$s are on their way. Create a free account to hear when they launch.', 'assemble' ), $assemble_area['label'], assemble_label( 'communities' ) );
+			: sprintf( __( '%1$s %2$s are on their way. Subscribe to hear when they launch.', 'assemble' ), $assemble_area['label'], assemble_label( 'communities' ) );
 
 		$assemble_opener[ $assemble_key ]['intros'][ $assemble_id ] = '<h3 class="explorer-name">' . esc_html( $assemble_community ? $assemble_community['label'] : $assemble_area['label'] ) . '</h3>'
 			. ( '' !== $assemble_text ? '<p>' . esc_html( $assemble_text ) . '</p>' : '' );
