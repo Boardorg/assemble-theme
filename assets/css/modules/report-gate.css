@@ -11,6 +11,27 @@
 .report-gate .actions{display:flex;flex-wrap:wrap;gap:16px;margin:22px 0 0}
 .report-gate .actions + .meta{margin-top:14px}
 
+/*
+ * The free-read meter's stop (Cale, 2026-12-17). The explorer's sheet again: ink
+ * outline, a wash of the practice colour, the offer beside a ruled list. In a
+ * Field Report the card sticks while the related pieces, seen for a moment,
+ * blur behind it (report-meter.js). The closing account-cta would ask twice.
+ */
+.report-gate--meter{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 56px;align-items:center;max-width:1120px;margin:40px auto 0;padding:40px;border:var(--ink-line) solid var(--ink-900);background:var(--tint)}
+.report-gate--meter>*{grid-column:1}
+.report-gate--meter h2{margin:0 0 14px;font:italic 500 3rem/1.06 var(--font-display);letter-spacing:-.016em;color:var(--accent-ink);text-wrap:balance}
+.report-gate--meter h2:focus{outline:0}
+.report-gate--meter .report-gate-offer{grid-column:2;grid-row:1/span 4}
+.report-gate-offer .eyebrow{margin:0 0 6px;color:var(--ink-700)}
+.report-gate-offer ul{margin:0;padding:0;list-style:none}
+.report-gate-offer li{padding:14px 0;border-top:1px solid color-mix(in srgb,var(--accent-ink) 22%,transparent);font:500 1.1875rem/1.35 var(--font-text);color:var(--ink-900);text-wrap:pretty}
+.is-gated .account-cta{display:none}
+.report.is-gated :is(.report-meter-prompt:not([hidden]),.report-gate-layout){display:contents}
+.report.is-gated .report-gate-layout>.article-body{max-width:720px;margin:50px auto 0}
+.report.is-gated .report-gate--meter{position:sticky;top:24px;z-index:2}
+.is-gated [data-gate-rest]{transition:filter 900ms ease,opacity 900ms ease}
+.is-gated [data-gate-rest].is-locked{filter:blur(9px);opacity:.6;user-select:none}
+
 /* "Preview as" (admins) and the beta bypass banner, printed by the feed. */
 .report-notices{display:grid;gap:10px;margin:0 0 20px;font-size:.875rem;line-height:1.6}
 .ac-preview-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px 14px;border:1px dashed var(--ink-300);border-radius:var(--r-sm);color:var(--ink-700)}
@@ -23,6 +44,20 @@
 .ac-bypass-badge{padding:2px 7px;border-radius:var(--r-xs);background:var(--ink-900);color:var(--surface);font:500 .75rem/1.45 var(--font-label)}
 .ac-bypass-off{color:var(--ink-900)}
 
+@media (max-width:980px){
+	.report-gate--meter{grid-template-columns:minmax(0,1fr)}
+	.report-gate--meter .report-gate-offer{grid-column:1;grid-row:auto;margin-top:28px}
+	.report-gate--meter h2{font-size:2.5rem}
+	/* Stacked cards make a long blur to scroll through: two are enough. */
+	.is-gated .related-card:nth-child(n+3){display:none}
+}
+/* Too short to hold the card on screen: it scrolls with the page. */
+@media (max-height:620px){
+	.report.is-gated .report-gate--meter{position:relative;top:auto}
+}
+@media (prefers-reduced-motion:reduce){
+	.is-gated [data-gate-rest]{transition:none}
+}
 @media (max-width:640px){
 	.report-gate{padding:24px 20px}
 	.report-gate h2{font-size:1.6875rem}

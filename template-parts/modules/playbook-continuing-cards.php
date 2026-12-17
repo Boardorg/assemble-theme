@@ -25,7 +25,7 @@ $assemble_directory = class_exists( 'AC_Communities' ) ? (array) AC_Communities:
 $assemble_about     = trim( (string) ( $assemble_directory['boilerplate'] ?? '' ) );
 $assemble_summit    = assemble_playbook_summit( $assemble_community );
 ?>
-<section class="continuing" data-area="<?php echo esc_attr( (string) ( $args['area'] ?? 'neutral' ) ); ?>" aria-labelledby="continuing-title">
+<section class="continuing" data-gate-rest data-area="<?php echo esc_attr( (string) ( $args['area'] ?? 'neutral' ) ); ?>" aria-labelledby="continuing-title">
 	<div class="eyebrow"><?php esc_html_e( 'Continuing the conversation', 'assemble' ); ?></div>
 	<h2 id="continuing-title"><?php esc_html_e( 'Keep going with the peer intelligence behind the playbook.', 'assemble' ); ?></h2>
 	<p class="section-link">

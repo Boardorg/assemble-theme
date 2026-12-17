@@ -17,7 +17,7 @@ if ( ! $assemble_stories ) {
 	return;
 }
 ?>
-<section class="related" aria-labelledby="related-title">
+<section class="related" data-gate-rest aria-labelledby="related-title">
 	<h2 class="section-title" id="related-title"><?php esc_html_e( 'Related peer intelligence', 'assemble' ); ?></h2>
 	<div class="related-grid">
 		<?php foreach ( $assemble_stories as $assemble_story ) : ?>

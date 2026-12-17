@@ -11,7 +11,10 @@
  * instead of Sign in.
  *
  * Metered: the free-read meter's prompt for a Public report (Phase 7, no
- * wireframe): the opening paragraphs, then Subscribe and Sign in.
+ * wireframe): the opening paragraphs, then Subscribe, Sign in and what
+ * subscribing unlocks. It's a full stop (Cale, 2026-12-17): the card stays on
+ * screen while what follows the article shows for a moment, then blurs
+ * (report-meter.js; `[data-gate-rest]`).
  *
  * Playbooks (kind 'playbook') use the same gate with playbook wording; their
  * public view prints the first chapter itself, so it has no `setup` here.
@@ -45,14 +48,14 @@ $assemble_member = is_user_logged_in() ? assemble_url( (string) assemble_setting
 		</div>
 	<?php endif; ?>
 
-	<section class="report-gate" aria-labelledby="report-gate-title">
+	<section class="report-gate<?php echo $assemble_metered ? ' report-gate--meter' : ''; ?>" aria-labelledby="report-gate-title">
 		<?php if ( ! $assemble_metered ) : ?>
 			<span class="tag tag-access"><?php echo assemble_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?><?php echo esc_html( assemble_label( 'members_only' ) ); ?></span>
 		<?php endif; ?>
 
 		<?php if ( $assemble_metered ) : ?>
-			<h2 id="report-gate-title"><?php esc_html_e( 'Subscribe free to keep reading', 'assemble' ); ?></h2>
-			<p><?php $assemble_book ? esc_html_e( 'You’ve read your free Insights for now. Subscribe to keep reading this playbook, or sign in.', 'assemble' ) : esc_html_e( 'You’ve read your free Field Reports for now. Subscribe to keep reading, or sign in.', 'assemble' ); ?></p>
+			<h2 id="report-gate-title" tabindex="-1"><?php esc_html_e( 'Subscribe free to keep reading', 'assemble' ); ?></h2>
+			<p><?php $assemble_book ? esc_html_e( 'You’ve read your free Insights for now. Subscribe to unlock this playbook, along with a page of peer intelligence chosen just for you.', 'assemble' ) : esc_html_e( 'You’ve read your free Field Reports for now. Subscribe to unlock this one, along with a page of peer intelligence chosen just for you.', 'assemble' ); ?></p>
 		<?php elseif ( $assemble_public ) : ?>
 			<h2 id="report-gate-title"><?php $assemble_book ? esc_html_e( 'Read the full playbook', 'assemble' ) : esc_html_e( 'Read the full Field Report', 'assemble' ); ?></h2>
 			<p>
@@ -93,6 +96,22 @@ $assemble_member = is_user_logged_in() ? assemble_url( (string) assemble_setting
 
 		<?php if ( $assemble_bypass ) : ?>
 			<p class="meta"><?php $assemble_book ? esc_html_e( 'Reviewing this site before launch? The last button shows you the complete playbook.', 'assemble' ) : esc_html_e( 'Reviewing this site before launch? The last button shows you the complete report.', 'assemble' ); ?></p>
+		<?php endif; ?>
+
+		<?php if ( $assemble_metered ) : ?>
+			<div class="report-gate-offer">
+				<p class="eyebrow" id="report-gate-offer"><?php esc_html_e( 'What you unlock', 'assemble' ); ?></p>
+				<ul role="list" aria-labelledby="report-gate-offer">
+					<li><?php $assemble_book ? esc_html_e( 'The rest of this playbook', 'assemble' ) : esc_html_e( 'The rest of this Field Report', 'assemble' ); ?></li>
+					<li><?php esc_html_e( 'Every other public Field Report, in full', 'assemble' ); ?></li>
+					<li>
+						<?php
+						/* translators: 1: "My Page", 2: "Insights", 3: "Communities". */
+						printf( esc_html__( '%1$s: the newest %2$s from the %3$s you choose', 'assemble' ), esc_html( assemble_label( 'for_you' ) ), esc_html( assemble_label( 'insights' ) ), esc_html( assemble_label( 'communities' ) ) );
+						?>
+					</li>
+				</ul>
+			</div>
 		<?php endif; ?>
 	</section>
 </div>

@@ -4,7 +4,8 @@
  * that the report is swapped for the create-account prompt.
  *
  * Counted in the browser (localStorage) because WP Engine caches signed-out
- * pages. Re-reading a counted report is free. If storage is unavailable, or
+ * pages. At the prompt, whatever follows the article ([data-gate-rest]) shows
+ * for a moment, then blurs and stops taking clicks or focus. Re-reading a counted report is free. If storage is unavailable, or
  * without JavaScript, the report stays open: these reports are Public.
  */
 ( function () {
@@ -42,9 +43,49 @@
 		return read.id === id;
 	} );
 
+	/** Let the related pieces be seen, then lock them behind the offer. */
+	function stopAtGate() {
+		var article = prompt.closest( 'article' );
+		var rest = article ? article.querySelectorAll( '[data-gate-rest]' ) : [];
+		var GLIMPSE = 1200;
+
+		if ( ! article ) {
+			return;
+		}
+		article.classList.add( 'is-gated' );
+
+		function lock( section ) {
+			var title = document.getElementById( 'report-gate-title' );
+			if ( title && section.contains( document.activeElement ) ) {
+				title.focus();
+			}
+			section.inert = true;
+			section.classList.add( 'is-locked' );
+		}
+
+		Array.prototype.forEach.call( rest, function ( section ) {
+			// Lazy photos would still be blank boxes during the glimpse.
+			Array.prototype.forEach.call( section.querySelectorAll( 'img[loading="lazy"]' ), function ( img ) {
+				img.loading = 'eager';
+			} );
+			if ( ! ( 'IntersectionObserver' in window ) ) {
+				lock( section );
+				return;
+			}
+			var observer = new IntersectionObserver( function ( entries ) {
+				if ( entries.some( function ( entry ) { return entry.isIntersecting; } ) ) {
+					observer.disconnect();
+					window.setTimeout( function () { lock( section ); }, GLIMPSE );
+				}
+			}, { rootMargin: '0px 0px -120px 0px' } );
+			observer.observe( section );
+		} );
+	}
+
 	if ( ! seen && reads.length >= limit ) {
 		meter.hidden = true;
 		prompt.hidden = false;
+		stopAtGate();
 		return;
 	}
 
