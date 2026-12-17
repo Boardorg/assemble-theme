@@ -8,9 +8,9 @@ Which version of the design the theme last matched. Update this at the end of an
 2. Compare `assemble-site-v2-manifest.json` with the hashes below. A changed page hash means that page's modules changed; a changed guide CSS hash means tokens or shared components changed.
 3. If `web-style-guide.html`'s draft number changed, re-diff its `:root` against `assets/css/tokens.css` first.
 
-## Theme ahead of the guide: 2026-12-17
+## Guide caught up, rollup behind: 2026-12-17 (Draft 0.5)
 
-The plate buttons, the explorer's opener and sheet, and the topic-and-date line under headlines were designed in the theme with Cale (theme 0.27.0; mockups in the hub's `mockups/explore-section/`). They replace the guide's pill buttons and the mockups' pill rows. Don't port the pills back from the guide or the rollup.
+The plate buttons, the explorer's opener and sheet, and the topic-and-date line under headlines were designed in the theme with Cale (theme 0.27.0; mockups in the hub's `mockups/explore-section/`). They replace the guide's pill buttons and the mockups' pill rows. The web style guide now has all of this (Draft 0.5: buttons, section navs, story rows, and the gallery entries for the opener, the sheet and the Summits selector). The built rollup, `assemble-site.html`, still shows the pills: don't port them back from it.
 
 ## Last synced: 2026-10-11 (Draft 0.4; Phase 8 playbooks)
 
