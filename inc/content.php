@@ -415,6 +415,198 @@ function assemble_person_avatar( ?array $person, string $sizes ): string {
 	return '' !== $initials ? '<span class="avatar-initials" aria-hidden="true">' . esc_html( $initials ) . '</span>' : '';
 }
 
+/**
+ * Who runs each Community (Cale, 2026-12-17: faces and titles in the explorer).
+ * People come from Field Report MD takes published in the last 180 days, so
+ * anyone who has left drops out; only Assemble directors ("Director" in their
+ * role), never guests. Each person's role names where they work ("Membership
+ * Director, Supply Chain Board", "Executive Director, HR Practice Area"): a
+ * Board in it puts them on that Board, a practice area on every Board in that
+ * practice. Someone whose role names neither counts for the Boards they gave
+ * takes on. Order: the Board's Membership Directors (busiest first), its
+ * Executive Directors, then the practice's; four at most. Names, roles and
+ * hedcuts only: nothing about the reports, which may be members-only. Cached
+ * for six hours and cleared whenever a Field Report is saved.
+ *
+ * @return array<string,array<int,array{name:string,role:string,image:?array}>>
+ */
+function assemble_community_directors_map(): array {
+	static $map = null;
+	if ( null !== $map ) {
+		return $map;
+	}
+
+	$cached = get_transient( 'assemble_community_directors' );
+	if ( is_array( $cached ) ) {
+		$map = $cached;
+		return $map;
+	}
+
+	$map = array();
+	if ( ! class_exists( 'AC_Contentful' ) || ! class_exists( 'AC_Field_Report_Renderer' ) || ! function_exists( 'assemble_community_directory' ) ) {
+		return $map;
+	}
+
+	$ids = get_posts(
+		array(
+			'post_type'      => 'field_report',
+			'post_status'    => 'publish',
+			'posts_per_page' => 400,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'date_query'     => array( array( 'after' => '180 days ago' ) ),
+		)
+	);
+
+	// Everyone who gave a take: name => { name, role, image, count, on: slug => true }.
+	$people = array();
+	foreach ( $ids as $id ) {
+		$raw   = get_post_meta( $id, '_ac_data', true );
+		$entry = is_array( $raw ) ? $raw : json_decode( (string) $raw, true );
+		$takes = is_array( $entry ) ? AC_Contentful::field( $entry, 'mdTakes', array() ) : array();
+		if ( ! is_array( $takes ) ) {
+			continue;
+		}
+
+		$community = AC_Contentful::field( $entry, 'primaryCommunity' );
+		$slug      = is_array( $community ) ? sanitize_title( (string) ( AC_Contentful::field( $community, 'slug' ) ?? '' ) ) : '';
+
+		foreach ( $takes as $take ) {
+			$person = is_array( $take ) ? AC_Field_Report_Renderer::person( AC_Contentful::field( $take, 'speaker' ) ) : null;
+			if ( ! $person || ! preg_match( '/\bDirector\b/', $person['role'] ) ) {
+				continue;
+			}
+
+			$key = $person['name'];
+			if ( ! isset( $people[ $key ] ) ) {
+				$people[ $key ] = array(
+					'name'  => $person['name'],
+					'role'  => $person['role'],
+					'image' => is_array( $person['image'] ) ? $person['image'] : null,
+					'count' => 0,
+					'on'    => array(),
+				);
+			}
+			++$people[ $key ]['count'];
+			if ( '' !== $slug ) {
+				$people[ $key ]['on'][ $slug ] = true;
+			}
+		}
+	}
+
+	$areas = function_exists( 'assemble_interest_areas' ) ? assemble_interest_areas() : array();
+	$label = static function ( string $key ) use ( $areas ): string {
+		foreach ( $areas as $area ) {
+			if ( $area['key'] === $key ) {
+				return (string) $area['label'];
+			}
+		}
+		return '';
+	};
+
+	foreach ( assemble_community_directory() as $area_key => $communities ) {
+		$area_label = $label( (string) $area_key );
+
+		foreach ( $communities as $community ) {
+			$name  = preg_quote( (string) $community['name'], '/' );
+			$found = array();
+
+			foreach ( $people as $person ) {
+				$where = trim( (string) substr( $person['role'], (int) strpos( $person['role'], ',' ) + 1 ) );
+				$named = str_contains( $person['role'], ',' ) && preg_match( '/(?:^|[\s,&])' . $name . '(?=$|\s*[,&]|\s+and\b)/u', $where );
+				$area  = preg_match( '/^(.+?)\s+Practice Area$/u', $where, $m ) ? ( 'HR' === $m[1] ? 'Human Resources' : $m[1] ) : '';
+				$names = str_contains( $person['role'], ',' ) && ( $named || '' !== $area || preg_match( '/\b(Board|Council|\.org)\b/', $where ) );
+
+				if ( $named ) {
+					$rank = str_starts_with( $person['role'], 'Executive' ) ? 1 : 0;
+				} elseif ( '' !== $area && '' !== $area_label && str_starts_with( $area_label, $area ) ) {
+					$rank = 2;
+				} elseif ( ! $names && isset( $person['on'][ $community['slug'] ] ) ) {
+					$rank = str_starts_with( $person['role'], 'Executive' ) ? 1 : 0;
+				} else {
+					continue;
+				}
+
+				$found[] = array( $rank, -$person['count'], $person['name'], $person );
+			}
+
+			if ( ! $found ) {
+				continue;
+			}
+
+			sort( $found );
+			$map[ $community['slug'] ] = array_map(
+				static fn ( $row ) => array(
+					'name'  => $row[3]['name'],
+					'role'  => $row[3]['role'],
+					'image' => $row[3]['image'],
+				),
+				array_slice( $found, 0, 4 )
+			);
+		}
+	}
+
+	set_transient( 'assemble_community_directors', $map, 6 * HOUR_IN_SECONDS );
+
+	return $map;
+}
+
+add_action(
+	'save_post_field_report',
+	static function (): void {
+		delete_transient( 'assemble_community_directors' );
+	}
+);
+
+/**
+ * A role as the explorer shows it: the part before the comma, which drops the
+ * Board's name ("Sr Membership Director, AEO Board" → "Senior Membership
+ * Director").
+ */
+function assemble_short_role( string $role ): string {
+	$role = trim( (string) strtok( $role, ',' ) );
+
+	return (string) preg_replace( '/^Sr\.?\s/', 'Senior ', $role );
+}
+
+/**
+ * The explorer's row of directors for one Community: hedcut, name and role.
+ * '' when the Community has no recent MD takes.
+ */
+function assemble_explorer_people( string $slug, string $community_name ): string {
+	$people = assemble_community_directors_map()[ $slug ] ?? array();
+	if ( ! $people ) {
+		return '';
+	}
+
+	/* translators: %s: Community name, e.g. "the AEO Board". */
+	$out = '<ul class="explorer-people" role="list" aria-label="' . esc_attr( sprintf( __( 'Assemble directors for %s', 'assemble' ), $community_name ) ) . '">';
+	foreach ( $people as $person ) {
+		$out .= '<li><span class="media-avatar">' . assemble_person_avatar( $person, '60px' ) . '</span>'
+			. '<span class="explorer-person"><span class="explorer-person-name">' . esc_html( $person['name'] ) . '</span>'
+			. '<span class="explorer-person-role">' . esc_html( assemble_short_role( $person['role'] ) ) . '</span></span></li>';
+	}
+
+	return $out . '</ul>';
+}
+
+/**
+ * A Community's line in the explorer: its page's one-liner, else who it's for
+ * ("For senior L&D leaders at the world's largest companies."). Never the long
+ * boilerplate, which repeats one sentence across every Board (Cale, 2026-12-17).
+ */
+function assemble_explorer_line( array $community ): string {
+	$one = trim( (string) ( $community['page']['one_liner'] ?? '' ) );
+	if ( '' !== $one ) {
+		return $one;
+	}
+
+	$audience = trim( (string) ( $community['audience'] ?? '' ) );
+
+	/* translators: %s: e.g. "senior L&D leaders at the world's largest companies". */
+	return '' !== $audience ? sprintf( __( 'For %s.', 'assemble' ), $audience ) : '';
+}
+
 /*
  * ---------------------------------------------------------------------------
  * Field Report pages (Phase 4). The plugin decides what a visitor may see and

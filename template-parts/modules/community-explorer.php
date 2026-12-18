@@ -101,6 +101,7 @@ foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
 				?>
 			</p>
 		<?php endif; ?>
+		<?php echo assemble_explorer_people( $assemble_community['slug'], $assemble_in_text ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
 		<div class="community-cta-row">
 			<?php if ( $assemble_page ) : ?>
 				<a class="btn-solid" href="<?php echo esc_url( $assemble_page['url'] ); ?>">

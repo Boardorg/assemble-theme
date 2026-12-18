@@ -72,7 +72,16 @@ $assemble_feature = assemble_homepage_feature();
 /** The panel id for a Community slug (or "area-<key>" for an area with none). */
 $assemble_panel_id = static fn ( string $slug ): string => 'explore-' . sanitize_html_class( $slug );
 
-// The opener's intros: each Community's name and description.
+// The opener's intros: each Community's name, its one-liner (not the
+// boilerplate every Board shares) and the directors who run it.
+$assemble_directory = array();
+if ( function_exists( 'assemble_community_directory' ) ) {
+	foreach ( assemble_community_directory() as $assemble_listed ) {
+		foreach ( $assemble_listed as $assemble_listed_one ) {
+			$assemble_directory[ $assemble_listed_one['slug'] ] = $assemble_listed_one;
+		}
+	}
+}
 $assemble_opener       = array();
 $assemble_opening_area = '';
 foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
@@ -89,8 +98,12 @@ foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
 			'panel' => $assemble_panel,
 			'label' => $assemble_community['label'],
 		);
+		$assemble_entry = $assemble_directory[ $assemble_community['slug'] ] ?? array();
+		$assemble_line  = $assemble_entry ? assemble_explorer_line( $assemble_entry ) : (string) $assemble_community['description'];
+
 		$assemble_opener[ $assemble_key ]['intros'][ $assemble_panel ] = '<h3 class="explorer-name">' . esc_html( $assemble_community['label'] ) . '</h3>'
-			. ( $assemble_community['description'] ? '<p>' . esc_html( $assemble_community['description'] ) . '</p>' : '' );
+			. ( '' !== $assemble_line ? '<p>' . esc_html( $assemble_line ) . '</p>' : '' )
+			. assemble_explorer_people( $assemble_community['slug'], $assemble_entry ? assemble_community_in_sentence( $assemble_entry['name'] ) : $assemble_community['label'] );
 	}
 
 	if ( ! $assemble_area['communities'] ) {

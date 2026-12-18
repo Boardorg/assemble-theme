@@ -44,7 +44,24 @@
 .explorer-list li:first-child{border-top:0}
 .explorer-item{display:flex;align-items:center;width:100%;min-height:47px;color:var(--ink-900);font:500 1.25rem/1.25 var(--font-text);letter-spacing:-.012em}
 .explorer-item span{position:relative;display:flex;align-items:center;min-height:47px;padding:9px 0}
-@media (hover:hover){.explorer-item[aria-pressed="false"]:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}}
+/* Hover (Cale, 2026-12-17: an underline read as lazy): the name takes the
+   practice colour and the row's own rule draws across beneath it, as the
+   practice tabs do. The chosen one keeps its short, heavier rule. */
+.explorer-list li{position:relative}
+.explorer-list li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;z-index:1;height:1px;background:var(--accent-ink);transform:scaleX(0);transform-origin:left;transition:transform 280ms cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.explorer-item{transition:color 180ms ease}
+@media (hover:hover){
+	.explorer-item[aria-pressed="false"]:hover{color:var(--accent-ink)}
+	.explorer-list li:has(>.explorer-item[aria-pressed="false"]:hover)::after{transform:scaleX(1)}
+}
+/* Who runs it: hedcut, name, role. */
+.explorer-people{display:flex;flex-wrap:wrap;gap:18px 32px;margin:26px 0 0;padding:0;list-style:none}
+.explorer-people li{display:flex;align-items:center;gap:14px;margin:0}
+.explorer-people .media-avatar{flex:none;width:60px;height:60px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent-ink) 25%,transparent)}
+.explorer-people .media-avatar img{width:100%;height:100%;object-fit:cover}
+.explorer-person{display:grid;gap:2px}
+.explorer-person-name{font:600 1rem/1.25 var(--font-body);color:var(--ink-900)}
+.explorer-person-role{font-size:.875rem;line-height:1.3;color:var(--ink-700)}
 .explorer-item[aria-pressed="true"]{color:var(--accent-ink)}
 .explorer-item[aria-pressed="true"] span::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent-ink)}
 /* More than five Communities: two columns. */
@@ -135,6 +152,8 @@
 	.content-explorer{padding-block:36px 44px}
 	.explorer-name{font-size:2.375rem}
 	.explorer-list.is-long{display:block}
+	.explorer-people{gap:14px;margin-top:22px}
+	.explorer-people .media-avatar{width:48px;height:48px}
 	.explorer-list.is-long li:nth-child(2){border-top:var(--hair)}
 	.ld-insight-item{grid-template-columns:96px minmax(0,1fr);gap:14px}
 	.hedcut-thumb{width:96px;height:54px}
@@ -142,6 +161,6 @@
 }
 
 @media (prefers-reduced-motion:reduce){
-	.explorer-opener,.explorer-area::after{transition:none}
+	.explorer-opener,.explorer-area::after,.explorer-list li::after,.explorer-item{transition:none}
 	.explorer-sheet.is-switched :is(.explorer-intro,.tab-panel){animation:none}
 }
