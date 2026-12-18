@@ -81,7 +81,6 @@ foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
 	foreach ( $assemble_area['communities'] as $assemble_community ) {
 		$assemble_page    = $assemble_page_of( $assemble_community );
 		$assemble_in_text = assemble_community_in_sentence( $assemble_community['name'] );
-		$assemble_one     = '' !== (string) ( $assemble_page['one_liner'] ?? '' ) ? (string) $assemble_page['one_liner'] : assemble_first_sentence( $assemble_community['boilerplate'] );
 		$assemble_panel   = $assemble_panel_id( $assemble_community['slug'] );
 
 		ob_start();
@@ -90,9 +89,7 @@ foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
 			<p class="eyebrow"><?php esc_html_e( 'Council', 'assemble' ); ?></p>
 		<?php endif; ?>
 		<h3 class="explorer-name"><?php echo esc_html( $assemble_community['name'] ); ?></h3>
-		<?php if ( '' !== $assemble_one ) : ?>
-			<p><?php echo esc_html( $assemble_one ); ?></p>
-		<?php endif; ?>
+		<?php // No one-liner under the name (Cale, 2026-12-18): the Membership and Focus lines say it better. ?>
 		<?php $assemble_facts = assemble_explorer_facts( $assemble_community['slug'] ); ?>
 		<?php if ( '' !== $assemble_facts ) : ?>
 			<?php echo $assemble_facts; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>

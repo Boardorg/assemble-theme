@@ -124,7 +124,9 @@ a.tag-area:hover,a.tag-topic:hover{background:color-mix(in srgb,var(--accent-sof
 /* ------------------------------------------------------------------
  * Buttons: the "plate" (Cale, 2026-12-17). An ink-outlined face on one flat
  * block of practice colour, the way the brand illustrations are built. On
- * hover the two pieces close up. .btn-solid / .btn-outline are the theme's
+ * hover the button presses halfway onto the plate; the plate's outer edge
+ * never moves (the "hairline" plate, Cale 2026-12-18: the first version, 5px
+ * dropping to nothing, read as too deep). .btn-solid / .btn-outline are the theme's
  * names, .btn / .btn-secondary the guide's; editor buttons (wp-block-button)
  * and HubSpot's submit button take the same rules here, so there is one
  * definition. The colour is the nearest data-area's; none means neutral.
@@ -139,20 +141,21 @@ a.tag-area:hover,a.tag-topic:hover{background:color-mix(in srgb,var(--accent-sof
 	font:500 .9375rem/1.4 var(--font-body);letter-spacing:0;text-align:center;text-transform:none;text-decoration:none;cursor:pointer;
 	transition:transform var(--motion),box-shadow var(--motion),background var(--motion);
 }
-/* Keeps the pointer on the button while the pieces close up. */
-.btn::before,.btn-solid::before,.btn-outline::before,.btn-secondary::before,.wp-block-button__link::before{content:"";position:absolute;inset:-5px}
+/* Keeps the pointer on the button while it presses. */
+.btn::before,.btn-solid::before,.btn-outline::before,.btn-secondary::before,.wp-block-button__link::before{content:"";position:absolute;inset:calc(var(--plate) * -1)}
 /* Secondary: paper face, colour plate with no outline. */
 .btn-outline,.btn-secondary,.is-style-outline>.wp-block-button__link{--face:var(--surface);--plate-line:0 0 0 0 transparent;--plate-fill:var(--plate) var(--plate) 0 0 var(--accent-mid);color:var(--ink-900)}
 .btn:hover,.btn-solid:hover,.btn-outline:hover,.btn-secondary:hover,.wp-block-button__link:hover{text-decoration:none}
 /* Only where there is a real pointer, so a tap on a phone does not leave the button pressed in. */
 @media (hover:hover){
 	.btn:hover,.btn-solid:hover,.btn-outline:hover,.btn-secondary:hover,.wp-block-button__link:hover,.hubspot-form .hs-button:hover{
-		--plate-fill:0 0 0 calc(var(--ink-line) * -1) var(--accent-mid);--plate-line:0 0 0 0 var(--ink-900);
-		transform:translate(3px,3px);
+		--plate-rest:calc(var(--plate) - var(--plate-press));
+		--plate-fill:var(--plate-rest) var(--plate-rest) 0 calc(var(--ink-line) * -1) var(--accent-mid);--plate-line:var(--plate-rest) var(--plate-rest) 0 0 var(--ink-900);
+		transform:translate(var(--plate-press),var(--plate-press));
 	}
-	.btn-outline:hover,.btn-secondary:hover,.is-style-outline>.wp-block-button__link:hover{--face:var(--tint)}
+	.btn-outline:hover,.btn-secondary:hover,.is-style-outline>.wp-block-button__link:hover{--face:var(--tint);--plate-line:0 0 0 0 transparent;--plate-fill:var(--plate-rest) var(--plate-rest) 0 0 var(--accent-mid)}
 }
-.btn:focus-visible,.btn-solid:focus-visible,.btn-outline:focus-visible,.btn-secondary:focus-visible,.wp-block-button__link:focus-visible,.hubspot-form .hs-button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:7px}
+.btn:focus-visible,.btn-solid:focus-visible,.btn-outline:focus-visible,.btn-secondary:focus-visible,.wp-block-button__link:focus-visible,.hubspot-form .hs-button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}
 .btn:disabled,.btn-solid:disabled,.btn-outline:disabled,.btn-secondary:disabled{background:var(--surface-sunken);border-color:var(--ink-300);color:var(--ink-700);box-shadow:none;transform:none;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){.btn,.btn-solid,.btn-outline,.btn-secondary,.wp-block-button__link,.hubspot-form .hs-button{transition:none}}
 /* Standalone link size in the mockups ("Content review edits · 2026-10-06"). */

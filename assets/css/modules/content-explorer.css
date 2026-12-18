@@ -5,59 +5,69 @@
  *
  * One ink outline holds the whole unit; inside it everything divides with
  * hairlines. Nav choices are type only: the current one takes the practice
- * colour and a short rule on the hairline, at both levels. The sheet's
- * data-area sets the colour (content-explorer.js moves it). Cale, 2026-12-17;
- * before that, two rows of pills above separate white cards.
+ * colour and a short rule, at both levels. The sheet's data-area sets the
+ * colour (content-explorer.js moves it). Cale, 2026-12-17; before that, two
+ * rows of pills above separate white cards. Since 2026-12-18 the practice's
+ * Communities sit in a band (the "drawer") right under the practices, with
+ * the chosen practice on a tab cut from it, instead of in a list beside the
+ * intro.
  */
 
 .content-explorer{padding-block:56px 64px}
 .tab-panel[hidden],.explorer-intro[hidden],.explorer-lists>[hidden]{display:none}
 
 .explorer-sheet{--hair:1px solid color-mix(in srgb,var(--accent-ink) 22%,transparent);border:var(--ink-line) solid var(--ink-900);border-radius:var(--r-md);background:var(--surface);overflow:clip}
-.explorer-opener{padding:0 40px;background:var(--tint);border-bottom:var(--ink-line) solid var(--ink-900);transition:background-color 220ms ease}
+.explorer-opener{--band:color-mix(in srgb,var(--accent-soft) 70%,#fff);padding:0 40px;background:var(--tint);border-bottom:var(--ink-line) solid var(--ink-900);transition:background-color 220ms ease}
 .explorer-page{padding:34px 40px 36px}
 /* A practice with no Communities yet is all opener. */
 .explorer-sheet:has(.tab-panel.is-empty:not([hidden])) .explorer-page{display:none}
 .explorer-sheet:has(.tab-panel.is-empty:not([hidden])) .explorer-opener{border-bottom:0}
 
 /* Title and practice areas share one hairline; the title takes its own line when they don't fit. */
-.explorer-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 40px;border-bottom:var(--hair)}
+.explorer-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 40px}
 .explorer-title{margin:0;padding:20px 0 17px;font:500 1.5625rem/1.2 var(--font-display);letter-spacing:-.012em;white-space:nowrap}
-.explorer-areas{display:flex;flex-wrap:wrap;gap:0 30px}
+.explorer-areas{display:flex;flex-wrap:wrap;gap:0 36px}
 .explorer-area,.explorer-item{padding:0;border:0;background:none;text-align:left;cursor:pointer}
-.explorer-area{position:relative;min-height:56px;padding:18px 0 14px;color:var(--ink-700);font:500 1rem/1.4 var(--font-body);white-space:nowrap}
+.explorer-area{position:relative;isolation:isolate;min-height:56px;padding:18px 0 14px;color:var(--ink-700);font:500 1rem/1.4 var(--font-body);white-space:nowrap}
 .explorer-area:hover{color:var(--ink-900)}
 .explorer-area::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--accent-ink);transform:scaleX(0);transform-origin:left;transition:transform 220ms ease}
 .explorer-area:hover::after{transform:scaleX(1)}
 .explorer-area[aria-pressed="true"]{color:var(--accent-ink)}
 .explorer-area[aria-pressed="true"]::after{height:3px;transform:scaleX(1)}
+/* The chosen practice sits on a tab cut from the drawer below it, so the two read as one piece. A practice with no Communities has no drawer, so it keeps the rule. */
+.explorer-opener:has([data-explorer-group]:not([hidden])) .explorer-area[aria-pressed="true"]::after{display:none}
+.explorer-opener:has([data-explorer-group]:not([hidden])) .explorer-area[aria-pressed="true"]::before{content:"";position:absolute;z-index:-1;inset:8px -14px 0;border-radius:var(--r-sm) var(--r-sm) 0 0;background:var(--band);transition:background-color 220ms ease}
+.explorer-opener:not(:has([data-explorer-group]:not([hidden]))) .explorer-bar{border-bottom:var(--hair)}
 .explorer-area:focus-visible,.explorer-item:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
 
-/* The current Community, large, beside the practice's list. */
-.explorer-open{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;padding:34px 0 32px}
-.explorer-open:has([data-explorer-group]:not([hidden])>.is-long){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
-.explorer-name{margin:0 0 14px;font:italic 500 3.5rem/1.06 var(--font-display);letter-spacing:-.016em;color:var(--accent-ink);text-wrap:balance}
-.explorer-intro p{max-width:62ch;margin:0;color:var(--ink-700)}
-.explorer-intro>.link-arrow{display:inline-block;margin-top:16px}
-.explorer-facts{display:grid;gap:10px;max-width:62ch;margin:22px 0 0;padding:16px 0 0;border-top:1px solid color-mix(in srgb,var(--accent-ink) 22%,transparent)}
-.explorer-facts>div{display:grid;grid-template-columns:5.5rem 1fr;gap:16px;align-items:baseline}
-.explorer-facts dt{font:500 .75rem/1.4 var(--font-label);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
-.explorer-facts dd{margin:0;font-size:.9375rem;line-height:1.5;color:var(--ink-700)}
-.explorer-list{margin:0;padding:0;list-style:none;border-bottom:var(--hair)}
-.explorer-list li{margin:0;border-top:var(--hair)}
-.explorer-list li:first-child{border-top:0}
-.explorer-item{display:flex;align-items:center;width:100%;min-height:47px;color:var(--ink-900);font:500 1.25rem/1.25 var(--font-text);letter-spacing:-.012em}
-.explorer-item span{position:relative;display:flex;align-items:center;min-height:47px;padding:9px 0}
-/* Hover (Cale, 2026-12-17: an underline read as lazy): the name takes the
-   practice colour and the row's own rule draws across beneath it, as the
-   practice tabs do. The chosen one keeps its short, heavier rule. */
-.explorer-list li{position:relative}
+/* The drawer: the chosen practice's Communities, centred, wrapping only when they run out of room. */
+.explorer-lists{margin:0 -40px;padding:6px 40px;background:var(--band);transition:background-color 220ms ease}
+.explorer-lists:not(:has(>[data-explorer-group]:not([hidden]))){display:none}
+[data-explorer-group]:not([hidden]){display:flex;justify-content:center}
+.explorer-list{display:flex;flex-wrap:wrap;justify-content:center;gap:0 30px;margin:0;padding:0;list-style:none}
+.explorer-list li{position:relative;margin:0}
+.explorer-item{display:flex;align-items:center;min-height:44px;color:var(--ink-900);font:500 1.0625rem/1.3 var(--font-body);white-space:nowrap;transition:color 180ms ease}
+.explorer-item span{position:relative;display:flex;align-items:center;min-height:44px;padding:10px 0 9px}
+.explorer-item[aria-pressed="true"]{color:var(--accent-ink)}
+.explorer-item[aria-pressed="true"] span::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent-ink)}
+/* Hover: the name takes the practice colour and a rule draws across beneath it, as on the practices. */
 .explorer-list li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;z-index:1;height:1px;background:var(--accent-ink);transform:scaleX(0);transform-origin:left;transition:transform 280ms cubic-bezier(.2,.7,.2,1);pointer-events:none}
-.explorer-item{transition:color 180ms ease}
 @media (hover:hover){
 	.explorer-item[aria-pressed="false"]:hover{color:var(--accent-ink)}
 	.explorer-list li:has(>.explorer-item[aria-pressed="false"]:hover)::after{transform:scaleX(1)}
 }
+
+/* The current Community, large, with its Membership and Focus lines beside it. */
+.explorer-open{padding:30px 0 32px}
+.explorer-intro:not([hidden]){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 56px;align-items:start}
+.explorer-intro>*{grid-column:1}
+.explorer-name{margin:0 0 14px;font:italic 500 3.5rem/1.06 var(--font-display);letter-spacing:-.016em;color:var(--accent-ink);text-wrap:balance}
+.explorer-intro p{max-width:62ch;margin:0;color:var(--ink-700)}
+.explorer-intro>.link-arrow{display:inline-block;margin-top:16px}
+.explorer-intro>.explorer-facts{grid-column:2;grid-row:1/span 6;display:grid;gap:14px;max-width:62ch;margin:6px 0 0;padding:0 0 0 28px;border-left:1px solid color-mix(in srgb,var(--accent-ink) 22%,transparent)}
+.explorer-facts>div{display:grid;gap:4px}
+.explorer-facts dt{font:500 .75rem/1.4 var(--font-label);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.explorer-facts dd{margin:0;font-size:.9375rem;line-height:1.5;color:var(--ink-700)}
 /* Who runs it: hedcut, name, role. */
 .explorer-people{display:flex;flex-wrap:wrap;gap:18px 32px;margin:26px 0 0;padding:0;list-style:none}
 .explorer-people li{display:flex;align-items:center;gap:14px;margin:0}
@@ -66,13 +76,6 @@
 .explorer-person{display:grid;gap:2px}
 .explorer-person-name{font:600 1rem/1.25 var(--font-body);color:var(--ink-900)}
 .explorer-person-role{font-size:.875rem;line-height:1.3;color:var(--ink-700)}
-.explorer-item[aria-pressed="true"]{color:var(--accent-ink)}
-.explorer-item[aria-pressed="true"] span::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent-ink)}
-/* More than five Communities: two columns. */
-.explorer-list.is-long{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;border-bottom:0}
-.explorer-list.is-long li:nth-child(2){border-top:0}
-.explorer-list.is-long .explorer-item{font-size:1.125rem}
-
 /* A switch fades in; the first view doesn't. */
 @keyframes explorer-in{from{opacity:0}}
 .explorer-sheet.is-switched :is(.explorer-intro,.tab-panel){animation:explorer-in 220ms ease}
@@ -148,24 +151,29 @@
 	.explorer-areas{flex-wrap:nowrap;margin-right:-20px;padding-right:44px;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
 	.explorer-areas::-webkit-scrollbar{display:none}
 	.explorer-area::after{bottom:0}
-	.explorer-open,.explorer-open:has([data-explorer-group]:not([hidden])>.is-long){grid-template-columns:minmax(0,1fr);gap:22px;padding:26px 0 18px}
-	.explorer-list{border-bottom:0;border-top:var(--hair)}
+	/* The practices swipe from the left edge here (the padding keeps the first tab's overhang), so the Communities line up under them instead of centring. */
+	.explorer-areas{gap:0 30px;margin-left:-14px;padding-left:14px}
+	.explorer-lists{margin:0 -20px;padding:4px 20px}
+	[data-explorer-group]:not([hidden]),.explorer-list{justify-content:flex-start}
+	.explorer-list{gap:0 22px}
+	.explorer-item,.explorer-item span{min-height:40px;font-size:1rem}
+	.explorer-item span{padding:8px 0 7px}
+	.explorer-open{padding:26px 0 18px}
+	.explorer-intro:not([hidden]){display:block}
+	.explorer-intro>.explorer-facts{margin:22px 0 0;padding:16px 0 0;border-left:0;border-top:1px solid color-mix(in srgb,var(--accent-ink) 22%,transparent)}
 }
 
 @media (max-width:640px){
 	.content-explorer{padding-block:36px 44px}
 	.explorer-name{font-size:2.375rem}
-	.explorer-list.is-long{display:block}
 	.explorer-people{gap:14px;margin-top:22px}
 	.explorer-people .media-avatar{width:48px;height:48px}
-	.explorer-facts>div{grid-template-columns:1fr;gap:2px}
-	.explorer-list.is-long li:nth-child(2){border-top:var(--hair)}
 	.ld-insight-item{grid-template-columns:96px minmax(0,1fr);gap:14px}
 	.hedcut-thumb{width:96px;height:54px}
 	.ld-insight-item h5{font-size:1.125rem}
 }
 
 @media (prefers-reduced-motion:reduce){
-	.explorer-opener,.explorer-area::after,.explorer-list li::after,.explorer-item{transition:none}
+	.explorer-opener,.explorer-lists,.explorer-area::before,.explorer-area::after,.explorer-list li::after,.explorer-item{transition:none}
 	.explorer-sheet.is-switched :is(.explorer-intro,.tab-panel){animation:none}
 }

@@ -64,8 +64,9 @@ foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
 	foreach ( $assemble_area['panels'] as $assemble_panel ) {
 		$assemble_community = $assemble_panel['community'];
 		$assemble_id        = $assemble_panel_id( $assemble_panel['id'] );
+		// A Community gets no description line (Cale, 2026-12-18; it was the "X is an Assemble community…" boilerplate).
 		$assemble_text      = $assemble_community
-			? (string) $assemble_community['description']
+			? ''
 			/* translators: 1: practice area, 2: "Communities". */
 			: sprintf( __( '%1$s %2$s are on their way. Subscribe to hear when they launch.', 'assemble' ), $assemble_area['label'], assemble_label( 'communities' ) );
 

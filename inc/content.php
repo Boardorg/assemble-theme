@@ -671,8 +671,8 @@ function assemble_community_facts(): array {
 function assemble_explorer_facts( string $slug ): string {
 	$facts = assemble_community_facts()[ $slug ] ?? array();
 	$rows  = array(
-		__( 'Members', 'assemble' ) => (string) ( $facts['members'] ?? '' ),
-		__( 'Focus', 'assemble' )   => (string) ( $facts['focus'] ?? '' ),
+		__( 'Membership', 'assemble' ) => (string) ( $facts['members'] ?? '' ),
+		__( 'Focus', 'assemble' )      => (string) ( $facts['focus'] ?? '' ),
 	);
 
 	$out = '';
@@ -685,12 +685,11 @@ function assemble_explorer_facts( string $slug ): string {
 	return '' !== $out ? '<dl class="explorer-facts">' . $out . '</dl>' : '';
 }
 
+/**
+ * The fallback line for a Board with no Membership and Focus lines: "For <audience>."
+ * (The Board page's one-liner is no longer shown in the explorers: Cale, 2026-12-18.)
+ */
 function assemble_explorer_line( array $community ): string {
-	$one = trim( (string) ( $community['page']['one_liner'] ?? '' ) );
-	if ( '' !== $one ) {
-		return $one;
-	}
-
 	$audience = trim( (string) ( $community['audience'] ?? '' ) );
 
 	/* translators: %s: e.g. "senior L&D leaders at the world's largest companies". */

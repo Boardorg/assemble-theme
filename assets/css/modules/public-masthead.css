@@ -84,7 +84,7 @@ a.nav-panel__group:hover,a.nav-panel__group:focus-visible{background:var(--surfa
 .account-menu__panel li+li{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
 
 /* Plate buttons sit a touch smaller in the bar. */
-.header-account-action,.account-menu>summary{--plate:4px;padding:8px 16px;font-size:.875rem}
+.header-account-action,.account-menu>summary{padding:8px 16px;font-size:.875rem}
 
 /* Menu button: hidden on desktop. */
 .menu-toggle{display:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:-10px;padding:0;border:0;border-radius:var(--r-pill);background:none;color:var(--ink-900)}

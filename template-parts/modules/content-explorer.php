@@ -99,11 +99,13 @@ foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
 			'label' => $assemble_community['label'],
 		);
 		$assemble_entry = $assemble_directory[ $assemble_community['slug'] ] ?? array();
-		$assemble_line  = $assemble_entry ? assemble_explorer_line( $assemble_entry ) : (string) $assemble_community['description'];
+		$assemble_facts = assemble_explorer_facts( $assemble_community['slug'] );
+		// No one-liner under the name (Cale, 2026-12-18): the Membership and Focus lines say it better. A Board without them gets "For <audience>.".
+		$assemble_line = '' === $assemble_facts && $assemble_entry ? assemble_explorer_line( $assemble_entry ) : '';
 
 		$assemble_opener[ $assemble_key ]['intros'][ $assemble_panel ] = '<h3 class="explorer-name">' . esc_html( $assemble_community['label'] ) . '</h3>'
 			. ( '' !== $assemble_line ? '<p>' . esc_html( $assemble_line ) . '</p>' : '' )
-			. assemble_explorer_facts( $assemble_community['slug'] )
+			. $assemble_facts
 			. assemble_explorer_people( $assemble_community['slug'], $assemble_entry ? assemble_community_in_sentence( $assemble_entry['name'] ) : $assemble_community['label'] );
 	}
 

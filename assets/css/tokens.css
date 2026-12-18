@@ -58,9 +58,11 @@
 	--footer-ink: #D8D4C7;
 	--gutter-sm: 24px;
 
-	/* Plate buttons and the explorer (Cale, 2026-12-17). */
+	/* Plate buttons and the explorer (Cale, 2026-12-17). The "hairline" plate
+	   (Cale, 2026-12-18): 2px, and a hover press of 1px, so 1px still shows. */
 	--ink-line:1.5px;
-	--plate:5px;
+	--plate:2px;
+	--plate-press:1px;
 }
 
 /* A pale wash of the section's practice colour. Declared per area so it follows the accent. */
