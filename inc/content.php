@@ -574,6 +574,11 @@ function assemble_short_role( string $role ): string {
  * '' when the Community has no recent MD takes.
  */
 function assemble_explorer_people( string $slug, string $community_name ): string {
+	// Off until Cale sends the final list of directors (2026-12-17). Turn on with the filter.
+	if ( ! apply_filters( 'assemble/explorer_show_directors', false ) ) {
+		return '';
+	}
+
 	$people = assemble_community_directors_map()[ $slug ] ?? array();
 	if ( ! $people ) {
 		return '';
@@ -595,6 +600,91 @@ function assemble_explorer_people( string $slug, string $community_name ): strin
  * ("For senior L&D leaders at the world's largest companies."). Never the long
  * boilerplate, which repeats one sentence across every Board (Cale, 2026-12-17).
  */
+/**
+ * Who sits on each Board and what it works on, for the explorers.
+ *
+ * Members: the job titles from each Board page's member line (the page drafts;
+ * AEO from its live page). Focus: the Board's most-tagged Field Report topics,
+ * checked against its Terrain Map in the Assemble Content Tag Taxonomy workbook
+ * (December 2026). Plain words, three topics each. A Board missing here shows
+ * no lines.
+ *
+ * @return array<string, array{members: string, focus: string}>
+ */
+function assemble_community_facts(): array {
+	return (array) apply_filters(
+		'assemble/community_facts',
+		array(
+			'culture-experience'     => array(
+				'members' => 'Heads of culture and employee experience, employee listening leads, change and organization effectiveness leaders',
+				'focus'   => 'Employee listening, EX built into core HR processes, employee sentiment and eNPS',
+			),
+			'dei'                    => array(
+				'members' => 'Chief diversity officers, global heads of DEI, inclusion and belonging leaders',
+				'focus'   => 'DEI strategy, workforce data and self-identification, psychological safety',
+			),
+			'learning-development'   => array(
+				'members' => 'Chief learning officers, heads of talent and leadership development, L&D directors',
+				'focus'   => 'AI enablement for the workforce, leadership development, measuring what learning delivers',
+			),
+			'talent-marketing'       => array(
+				'members' => 'Employer brand, recruitment marketing and talent attraction leaders',
+				'focus'   => 'Recruitment marketing ROI, channel mix, AI in talent marketing',
+			),
+			'esg-csr'                => array(
+				'members' => 'Sustainability and ESG reporting leaders, heads of corporate philanthropy and foundations, community impact leaders',
+				'focus'   => 'Measuring social impact, employee giving and volunteering, public reporting risk',
+			),
+			'manufacturing'          => array(
+				'members' => 'Manufacturing, operational excellence, continuous improvement and digital manufacturing leaders',
+				'focus'   => 'Scaling AI and analytics, turning plant data into insight, operational excellence across sites',
+			),
+			'supply-chain'           => array(
+				'members' => 'Chief supply chain officers, supply chain transformation leaders, planning and logistics executives',
+				'focus'   => 'Supply chain resilience, how the function is organized, supplier and vendor relationships',
+			),
+			'aeo'                    => array(
+				'members' => 'Search, SEO, content and digital marketing leaders',
+				'focus'   => 'Zero-click visibility, brand presence in AI answers, who owns web and discovery',
+			),
+			'socialmedia-org'        => array(
+				'members' => 'Heads of social media, social strategy and digital engagement leaders',
+				'focus'   => 'Community management and social care, the social tech stack, platform strategy and media mix',
+			),
+			'socialmedia-org-health' => array(
+				'members' => 'Social media and digital communications leaders at hospitals and health systems',
+				'focus'   => 'Paid strategy by platform, handling channel requests, patient privacy',
+			),
+			'data-ai-strategy'       => array(
+				'members' => 'Data management, governance, analytics and AI strategy leaders',
+				'focus'   => 'Data governance, metadata and lineage, guardrails for AI experiments',
+			),
+			'data-privacy'           => array(
+				'members' => 'Chief privacy officers, data governance and global compliance leaders',
+				'focus'   => 'Privacy trade-offs in day-to-day operations, third-party privacy risk, competing global frameworks',
+			),
+		)
+	);
+}
+
+/** The Members and Focus lines for a Board, or '' when it has none. */
+function assemble_explorer_facts( string $slug ): string {
+	$facts = assemble_community_facts()[ $slug ] ?? array();
+	$rows  = array(
+		__( 'Members', 'assemble' ) => (string) ( $facts['members'] ?? '' ),
+		__( 'Focus', 'assemble' )   => (string) ( $facts['focus'] ?? '' ),
+	);
+
+	$out = '';
+	foreach ( $rows as $label => $text ) {
+		if ( '' !== $text ) {
+			$out .= '<div><dt>' . esc_html( $label ) . '</dt><dd>' . esc_html( $text ) . '</dd></div>';
+		}
+	}
+
+	return '' !== $out ? '<dl class="explorer-facts">' . $out . '</dl>' : '';
+}
+
 function assemble_explorer_line( array $community ): string {
 	$one = trim( (string) ( $community['page']['one_liner'] ?? '' ) );
 	if ( '' !== $one ) {

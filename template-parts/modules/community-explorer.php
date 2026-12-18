@@ -93,7 +93,10 @@ foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
 		<?php if ( '' !== $assemble_one ) : ?>
 			<p><?php echo esc_html( $assemble_one ); ?></p>
 		<?php endif; ?>
-		<?php if ( $assemble_page && '' !== $assemble_community['audience'] ) : ?>
+		<?php $assemble_facts = assemble_explorer_facts( $assemble_community['slug'] ); ?>
+		<?php if ( '' !== $assemble_facts ) : ?>
+			<?php echo $assemble_facts; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
+		<?php elseif ( $assemble_page && '' !== $assemble_community['audience'] ) : ?>
 			<p class="community-panel-for">
 				<?php
 				/* translators: %s: e.g. "senior L&D leaders at the world's largest companies". */

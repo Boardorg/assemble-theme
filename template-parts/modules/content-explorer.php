@@ -103,6 +103,7 @@ foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
 
 		$assemble_opener[ $assemble_key ]['intros'][ $assemble_panel ] = '<h3 class="explorer-name">' . esc_html( $assemble_community['label'] ) . '</h3>'
 			. ( '' !== $assemble_line ? '<p>' . esc_html( $assemble_line ) . '</p>' : '' )
+			. assemble_explorer_facts( $assemble_community['slug'] )
 			. assemble_explorer_people( $assemble_community['slug'], $assemble_entry ? assemble_community_in_sentence( $assemble_entry['name'] ) : $assemble_community['label'] );
 	}
 
