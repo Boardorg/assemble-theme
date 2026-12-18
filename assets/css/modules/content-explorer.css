@@ -57,17 +57,21 @@
 	.explorer-list li:has(>.explorer-item[aria-pressed="false"]:hover)::after{transform:scaleX(1)}
 }
 
-/* The current Community, large, with its Membership and Focus lines beside it. */
-.explorer-open{padding:30px 0 32px}
-.explorer-intro:not([hidden]){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 56px;align-items:start}
-.explorer-intro>*{grid-column:1}
+/* The current Community: its Membership and Focus lines side by side across the band. Its name is
+   already the chosen one in the drawer, so the big name stays for screen readers only (Cale,
+   2026-12-18: it floated in an empty half). A Board without the lines, or a practice with no
+   Communities yet, still shows its name. */
+.explorer-open{padding:28px 0 30px}
+.explorer-intro:has(>.explorer-facts)>.explorer-name{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .explorer-name{margin:0 0 14px;font:italic 500 3.5rem/1.06 var(--font-display);letter-spacing:-.016em;color:var(--accent-ink);text-wrap:balance}
 .explorer-intro p{max-width:62ch;margin:0;color:var(--ink-700)}
 .explorer-intro>.link-arrow{display:inline-block;margin-top:16px}
-.explorer-intro>.explorer-facts{grid-column:2;grid-row:1/span 6;display:grid;gap:14px;max-width:62ch;margin:6px 0 0;padding:0 0 0 28px;border-left:1px solid color-mix(in srgb,var(--accent-ink) 22%,transparent)}
-.explorer-facts>div{display:grid;gap:4px}
+.explorer-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;margin:0}
+.explorer-facts>div{display:grid;gap:4px;align-content:start}
+.explorer-facts>div+div{margin-left:-28px;padding-left:28px;border-left:1px solid color-mix(in srgb,var(--accent-ink) 22%,transparent)}
+.explorer-intro>.explorer-facts~.community-cta-row{margin-top:26px}
 .explorer-facts dt{font:500 .75rem/1.4 var(--font-label);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
-.explorer-facts dd{margin:0;font-size:.9375rem;line-height:1.5;color:var(--ink-700)}
+.explorer-facts dd{margin:0;font-size:1.0625rem;line-height:1.5;color:var(--ink-900)}
 /* Who runs it: hedcut, name, role. */
 .explorer-people{display:flex;flex-wrap:wrap;gap:18px 32px;margin:26px 0 0;padding:0;list-style:none}
 .explorer-people li{display:flex;align-items:center;gap:14px;margin:0}
@@ -159,8 +163,8 @@
 	.explorer-item,.explorer-item span{min-height:40px;font-size:1rem}
 	.explorer-item span{padding:8px 0 7px}
 	.explorer-open{padding:26px 0 18px}
-	.explorer-intro:not([hidden]){display:block}
-	.explorer-intro>.explorer-facts{margin:22px 0 0;padding:16px 0 0;border-left:0;border-top:1px solid color-mix(in srgb,var(--accent-ink) 22%,transparent)}
+	.explorer-facts{grid-template-columns:1fr;gap:16px}
+	.explorer-facts>div+div{margin-left:0;padding:16px 0 0;border-left:0;border-top:1px solid color-mix(in srgb,var(--accent-ink) 22%,transparent)}
 }
 
 @media (max-width:640px){

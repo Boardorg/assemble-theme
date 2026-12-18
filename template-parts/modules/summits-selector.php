@@ -51,7 +51,7 @@ if ( '' === $assemble_opening ) {
 /** The panel id for a Community slug (or "area-<key>"). */
 $assemble_panel_id = static fn ( string $id ): string => 'summits-' . sanitize_html_class( $id );
 
-// The opener's intros: each Community's name and description.
+// The opener's intros: each Community's name and its Membership and Focus lines.
 $assemble_opener       = array();
 $assemble_opening_area = '';
 foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
@@ -70,8 +70,10 @@ foreach ( $assemble_areas as $assemble_key => $assemble_area ) {
 			/* translators: 1: practice area, 2: "Communities". */
 			: sprintf( __( '%1$s %2$s are on their way. Subscribe to hear when they launch.', 'assemble' ), $assemble_area['label'], assemble_label( 'communities' ) );
 
+		// A Community gets its Membership and Focus lines, as in the other explorers (Cale, 2026-12-18).
 		$assemble_opener[ $assemble_key ]['intros'][ $assemble_id ] = '<h3 class="explorer-name">' . esc_html( $assemble_community ? $assemble_community['label'] : $assemble_area['label'] ) . '</h3>'
-			. ( '' !== $assemble_text ? '<p>' . esc_html( $assemble_text ) . '</p>' : '' );
+			. ( '' !== $assemble_text ? '<p>' . esc_html( $assemble_text ) . '</p>' : '' )
+			. ( $assemble_community ? assemble_explorer_facts( (string) $assemble_community['slug'] ) : '' );
 
 		if ( $assemble_community ) {
 			$assemble_opener[ $assemble_key ]['items'][] = array(
